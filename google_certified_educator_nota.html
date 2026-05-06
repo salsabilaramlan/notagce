@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Certified Educator — Nota Lengkap Level 1 & Level 2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a73e8;
+    --blue-light: #e8f0fe;
+    --blue-dark: #0d47a1;
+    --green: #1e8e3e;
+    --green-light: #e6f4ea;
+    --green-dark: #137333;
+    --amber: #f29900;
+    --amber-light: #fef7e0;
+    --amber-dark: #b06000;
+    --red: #d93025;
+    --red-light: #fce8e6;
+    --gray-50: #f8f9fa;
+    --gray-100: #f1f3f4;
+    --gray-200: #e8eaed;
+    --gray-400: #9aa0a6;
+    --gray-600: #5f6368;
+    --gray-800: #3c4043;
+    --gray-900: #202124;
+    --white: #ffffff;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    gap: 16px;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .g-dot {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+  }
+  .g-dot span {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .g-dot span:nth-child(1){background:#4285f4}
+  .g-dot span:nth-child(2){background:#ea4335}
+  .g-dot span:nth-child(3){background:#fbbc04}
+  .g-dot span:nth-child(4){background:#34a853}
+  .header-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-900);
+  }
+  .header-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--green-light);
+    color: var(--green-dark);
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 3rem 2rem;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--gray-600);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .hero-alert {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-light);
+    border: 1px solid #b7dfbf;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    font-size: 14px;
+    color: var(--green-dark);
+    font-weight: 500;
+  }
+  .hero-alert .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 6px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    background: transparent;
+    color: var(--gray-600);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tab:hover { background: var(--gray-100); color: var(--gray-900); }
+  .tab.active { background: var(--blue); color: var(--white); }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: var(--blue-light); }
+  .icon-green { background: var(--green-light); }
+  .icon-amber { background: var(--amber-light); }
+
+  /* BADGE */
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    display: inline-block;
+  }
+  .badge-blue { background: var(--blue-light); color: var(--blue-dark); }
+  .badge-green { background: var(--green-light); color: var(--green-dark); }
+  .badge-amber { background: var(--amber-light); color: var(--amber-dark); }
+  .badge-free { background: #fce8e6; color: #c5221f; }
+
+  /* INFO ROWS */
+  .info-row {
+    display: flex;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--gray-100);
+    align-items: flex-start;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-label {
+    font-size: 13px;
+    color: var(--gray-600);
+    min-width: 160px;
+    flex-shrink: 0;
+  }
+  .info-value {
+    font-size: 13px;
+    color: var(--gray-900);
+    flex: 1;
+    line-height: 1.5;
+  }
+  .info-value a { color: var(--blue); text-decoration: none; }
+  .info-value a:hover { text-decoration: underline; }
+  .info-value strong { font-weight: 600; }
+
+  /* LIST ITEMS */
+  .list-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: 14px;
+    color: var(--gray-800);
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .dot-blue { background: var(--blue); }
+  .dot-green { background: var(--green); }
+  .dot-gray { background: var(--gray-400); }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mini-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+  .mini-title { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+  .mini-body { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+
+  /* ALERT BOXES */
+  .tip-box {
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-box-amber { background: var(--amber-light); color: var(--amber-dark); border-left: 3px solid var(--amber); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .tip-box-blue { background: var(--blue-light); color: var(--blue-dark); border-left: 3px solid var(--blue); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .tip-box-green { background: var(--green-light); color: var(--green-dark); border-left: 3px solid var(--green); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+  /* COMPARE */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .compare-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .compare-card.l1 { border-top: 3px solid var(--blue); }
+  .compare-card.l2 { border-top: 3px solid var(--green); }
+  .compare-head { font-size: 15px; font-weight: 600; color: var(--gray-900); margin-bottom: 12px; }
+  .compare-item {
+    font-size: 13px;
+    color: var(--gray-600);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--gray-100);
+    line-height: 1.4;
+  }
+  .compare-item:last-child { border-bottom: none; }
+  .compare-item span { color: var(--gray-900); font-weight: 500; display: block; }
+
+  /* STEPS */
+  .step-row { display: flex; gap: 14px; margin-bottom: 14px; }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body { flex: 1; }
+  .step-title { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; }
+  .step-desc { font-size: 13px; color: var(--gray-600); line-height: 1.55; }
+  .step-desc a { color: var(--blue); text-decoration: none; }
+  .step-desc a:hover { text-decoration: underline; }
+
+  /* PATHWAY */
+  .pathway {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .pathway-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+  .pathway-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 40px;
+    flex-shrink: 0;
+  }
+  .pathway-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+    border: 2px solid;
+  }
+  .p-blue { background: var(--blue-light); color: var(--blue); border-color: var(--blue); }
+  .p-green { background: var(--green-light); color: var(--green); border-color: var(--green); }
+  .p-amber { background: var(--amber-light); color: var(--amber); border-color: var(--amber); }
+  .pathway-line {
+    width: 2px;
+    flex: 1;
+    background: var(--gray-200);
+    min-height: 24px;
+    margin: 4px 0;
+  }
+  .pathway-content {
+    flex: 1;
+    padding-bottom: 20px;
+  }
+  .pathway-title { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 4px; margin-top: 8px; }
+  .pathway-desc { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+
+  /* SOURCE BAR */
+  .source-bar {
+    font-size: 12px;
+    color: var(--gray-400);
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .source-bar a { color: var(--blue); text-decoration: none; }
+  .source-bar a:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-200);
+    margin-top: 2rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 22px; }
+    .main { padding: 1rem; }
+    .grid-2, .compare-grid { grid-template-columns: 1fr; }
+    .info-label { min-width: 120px; }
+    .tabs { gap: 4px; }
+    .tab { padding: 7px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="g-dot">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <span class="header-title">Google Certified Educator</span>
+    </div>
+    <span class="header-badge">✓ Maklumat Terkini 2025</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Nota Lengkap &amp; Tepat</p>
+    <h1>Google Certified Educator<br>Level 1 &amp; Level 2</h1>
+    <p>Pensijilan rasmi Google untuk pendidik yang menguasai Google Workspace for Education dalam pengajaran. Diiktiraf antarabangsa, boleh dipapar di resume dan LinkedIn.</p>
+    <div class="hero-alert">
+      <span class="dot"></span>
+      Peperiksaan <strong>PERCUMA</strong> sehingga 1 Jun 2026 — Daftar di <a href="https://educertifications.google" target="_blank">educertifications.google</a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showPanel('ov', this)">Gambaran keseluruhan</button>
+    <button class="tab" onclick="showPanel('l1', this)">Level 1</button>
+    <button class="tab" onclick="showPanel('l2', this)">Level 2</button>
+    <button class="tab" onclick="showPanel('format', this)">Format peperiksaan</button>
+    <button class="tab" onclick="showPanel('daftar', this)">Cara daftar</button>
+    <button class="tab" onclick="showPanel('compare', this)">Perbandingan</button>
+    <button class="tab" onclick="showPanel('lps', this)">Laluan seterusnya</button>
+  </div>
+
+  <!-- PANEL: OVERVIEW -->
+  <div id="p-ov" class="panel active">
+    <div class="card">
+      <div class="card-title">
+        <div class="icon icon-blue">📋</div>
+        Apa itu Google Certified Educator?
+      </div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Program pensijilan rasmi Google untuk guru dan pendidik bagi membuktikan kemahiran menggunakan Google Workspace for Education dalam bilik darjah.</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Terdapat dua peringkat: <strong>Level 1</strong> (asas — demonstrate mastery) dan <strong>Level 2</strong> (lanjutan — validate expertise &amp; advanced integration).</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Sijil sah selama <strong>36 bulan (3 tahun)</strong> dan perlu diperbaharui setiap kali tamat tempoh.</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Selepas lulus, anda menerima lencana digital dan sijil yang boleh dikongsi di resume, portfolio, dan LinkedIn.</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Platform peperiksaan rasmi terbaru: <a href="https://educertifications.google" target="_blank">educertifications.google</a></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="icon icon-blue">🛠</div>
+        Alat Google yang diuji dalam kedua-dua peringkat
+      </div>
+      <div class="grid-2">
+        <div class="mini-card"><div class="mini-title">Google Classroom</div><div class="mini-body">Urus kelas, tugasan, kuiz dan maklum balas pelajar</div></div>
+        <div class="mini-card"><div class="mini-title">Google Docs, Sheets, Slides</div><div class="mini-body">Cipta, edit dan kongsi dokumen secara kolaboratif</div></div>
+        <div class="mini-card"><div class="mini-title">Google Forms</div><div class="mini-body">Bina soal selidik dan penilaian dalam talian</div></div>
+        <div class="mini-card"><div class="mini-title">Google Drive</div><div class="mini-body">Simpan, susun dan kongsi fail dalam awan</div></div>
+        <div class="mini-card"><div class="mini-title">Gmail &amp; Calendar</div><div class="mini-body">Komunikasi profesional dan pengurusan jadual</div></div>
+        <div class="mini-card"><div class="mini-title">Google Meet &amp; YouTube</div><div class="mini-body">Pengajaran maya dan kandungan video pendidikan</div></div>
+        <div class="mini-card"><div class="mini-title">Google Maps &amp; Earth</div><div class="mini-body">Alat geografi dan eksplorasi dunia</div></div>
+        <div class="mini-card"><div class="mini-title">Google Search</div><div class="mini-body">Literasi maklumat dan carian berkesan</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: LEVEL 1 -->
+  <div id="p-l1" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <div class="icon icon-blue">🏅</div>
+        Level 1 — Google Certified Educator <span class="badge badge-blue">Asas</span>
+      </div>
+      <div class="info-row"><div class="info-label">Tujuan rasmi</div><div class="info-value">Demonstrate your mastery of Google tools in your classroom</div></div>
+      <div class="info-row"><div class="info-label">Kos semasa</div><div class="info-value"><strong>PERCUMA</strong> sehingga 1 Jun 2026. Selepas itu: USD 10</div></div>
+      <div class="info-row"><div class="info-label">Tempoh peperiksaan</div><div class="info-value">3 jam (180 minit) — mesti diselesaikan dalam satu sesi</div></div>
+      <div class="info-row"><div class="info-label">Format soalan</div><div class="info-value">Soalan pelbagai pilihan (MCQ) + 3 senario berasaskan makmal (lab-based scenarios)</div></div>
+      <div class="info-row"><div class="info-label">Markah lulus</div><div class="info-value">80% ke atas</div></div>
+      <div class="info-row"><div class="info-label">Keputusan</div><div class="info-value">Dalam masa 3 hari bekerja (melalui e-mel)</div></div>
+      <div class="info-row"><div class="info-label">Kesahan sijil</div><div class="info-value">36 bulan (3 tahun)</div></div>
+      <div class="info-row"><div class="info-label">Pautan daftar</div><div class="info-value"><a href="https://educertifications.google/registration/1?lang=en-US" target="_blank">educertifications.google/registration/1</a></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon icon-blue">📚</div> Cara persediaan rasmi (Level 1)</div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Semak <a href="http://goo.gle/L1examguide" target="_blank">Level 1 Exam Guide</a> — panduan topik dan objektif peperiksaan dari Google</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Latih diri dengan <a href="https://services.google.com/fh/files/misc/google_certified_educator_level1_basic_tasks.pdf" target="_blank">Level 1 Task Cards</a> — kad tugasan untuk praktis kemahiran secara langsung</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Selesaikan kursus percuma: <strong>Basic Use of Google Workspace for Education Fundamentals</strong> di Google Learning Center</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Cuba Knowledge Checks dalam setiap pelajaran untuk menguji kefahaman sebelum peperiksaan</div></div>
+      <div class="tip-box tip-box-amber">
+        💡 Level 1 sesuai untuk guru yang sudah biasa dengan alat Google tetapi mahu pengesahan rasmi. Fokus pada cara <em>menggunakan</em> alat secara praktikal dalam konteks bilik darjah sebenar.
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: LEVEL 2 -->
+  <div id="p-l2" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <div class="icon icon-green">🏆</div>
+        Level 2 — Google Certified Educator <span class="badge badge-green">Lanjutan</span>
+      </div>
+      <div class="info-row"><div class="info-label">Tujuan rasmi</div><div class="info-value">Validate your expertise and advanced technology integration skills</div></div>
+      <div class="info-row"><div class="info-label">Kos semasa</div><div class="info-value"><strong>PERCUMA</strong> sehingga 1 Jun 2026. Selepas itu: USD 25</div></div>
+      <div class="info-row"><div class="info-label">Tempoh peperiksaan</div><div class="info-value">3 jam (180 minit) — mesti diselesaikan dalam satu sesi</div></div>
+      <div class="info-row"><div class="info-label">Format soalan</div><div class="info-value">Soalan pelbagai pilihan (MCQ) + 3 senario berasaskan makmal (lab-based scenarios)</div></div>
+      <div class="info-row"><div class="info-label">Markah lulus</div><div class="info-value">80% ke atas</div></div>
+      <div class="info-row"><div class="info-label">Keputusan</div><div class="info-value">Dalam masa 3 hari bekerja (melalui e-mel)</div></div>
+      <div class="info-row"><div class="info-label">Kesahan sijil</div><div class="info-value">36 bulan (3 tahun)</div></div>
+      <div class="info-row"><div class="info-label">Prasyarat</div><div class="info-value">Disyorkan lulus Level 1 dahulu (tidak diwajibkan secara rasmi)</div></div>
+      <div class="info-row"><div class="info-label">Pautan daftar</div><div class="info-value"><a href="https://educertifications.google/registration/2?lang=en-US" target="_blank">educertifications.google/registration/2</a></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon icon-green">📚</div> Cara persediaan rasmi (Level 2)</div>
+      <div class="list-item"><div class="list-dot dot-green"></div><div>Semak <a href="https://goo.gle/L2examguide" target="_blank">Level 2 Exam Guide</a> — panduan topik dan objektif peperiksaan</div></div>
+      <div class="list-item"><div class="list-dot dot-green"></div><div>Latih diri dengan <a href="https://services.google.com/fh/files/misc/google_certified_educator_level_2_task_cards.pdf" target="_blank">Level 2 Task Cards</a></div></div>
+      <div class="list-item"><div class="list-dot dot-green"></div><div>Selesaikan kursus percuma: <strong>Intermediate Use of Google Workspace for Education Fundamentals</strong> di Google Learning Center</div></div>
+      <div class="list-item"><div class="list-dot dot-green"></div><div>Level 2 juga wajib dimiliki jika anda ingin memohon sebagai <strong>Google Certified Trainer</strong></div></div>
+      <div class="tip-box tip-box-amber">
+        💡 Level 2 menguji keupayaan mereka bentuk pengalaman pembelajaran yang bermakna — bukan sekadar tahu guna alat, tapi memahami pedagogi di sebalik integrasi teknologi.
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: FORMAT -->
+  <div id="p-format" class="panel">
+    <div class="card">
+      <div class="card-title"><div class="icon icon-blue">📝</div> Format peperiksaan terkini (Disember 2025)</div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Peperiksaan terdiri daripada <strong>dua bahagian</strong>: soalan pelbagai pilihan (MCQ) <em>dan</em> 3 senario berasaskan makmal (lab-based scenarios)</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Dalam bahagian <strong>lab</strong>, anda perlu melakukan tugasan terus dalam alat Google sebenar — contoh: cipta tugasan dalam Classroom, bina Form, susun fail dalam Drive</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Tempoh: <strong>3 jam penuh</strong> — mesti diselesaikan dalam satu sesi berterusan tanpa henti</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Mesti guna <strong>Google Chrome versi terbaru</strong> — periksa dan kemaskini sebelum hari peperiksaan</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Untuk bahagian lab, digalakkan buka <strong>tetingkap inkognito (incognito window)</strong> untuk pengalaman terbaik</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Jika polisi IT sekolah menghalang log masuk, Google menyediakan <strong>sesi pelayar jauh (remote browser session)</strong> melalui mesin maya</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div><strong>Kamera web</strong> diperlukan dan mesti berfungsi semasa peperiksaan</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Perlu tandatangan <strong>NDA (Non-Disclosure Agreement)</strong> dan Dasar Privasi sebelum bermula — ambil masa tambahan</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon icon-blue">🔄</div> Polisi ulangan peperiksaan</div>
+      <div class="info-row"><div class="info-label">Gagal kali pertama</div><div class="info-value">Boleh ambil semula selepas <strong>8 hari</strong></div></div>
+      <div class="info-row"><div class="info-label">Gagal kali kedua</div><div class="info-value">Tunggu <strong>7 hari</strong> sebelum percubaan ketiga</div></div>
+      <div class="info-row"><div class="info-label">Gagal kali ketiga</div><div class="info-value">Tunggu <strong>14 hari</strong> sebelum percubaan keempat</div></div>
+      <div class="info-row"><div class="info-label">Yuran ulangan</div><div class="info-value">Yuran dikenakan setiap kali mengambil semula (selepas 1 Jun 2026)</div></div>
+      <div class="tip-box tip-box-blue">
+        📧 Keputusan dihantar melalui e-mel dalam masa 3 hari bekerja. Semak semua folder termasuk spam. E-mel dari: <strong>noreply@google.com</strong>, <strong>gfe-certifications@google.com</strong>, atau <strong>support@credential.net</strong> (Accredible)
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: CARA DAFTAR -->
+  <div id="p-daftar" class="panel">
+    <div class="card">
+      <div class="card-title"><div class="icon icon-blue">🚀</div> Langkah-langkah pendaftaran (cara rasmi)</div>
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Pergi ke laman peperiksaan rasmi</div>
+          <div class="step-desc">Buka <a href="https://educertifications.google" target="_blank">educertifications.google</a> — ini adalah platform peperiksaan baharu Google untuk Level 1 &amp; Level 2</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Pilih Level 1 atau Level 2</div>
+          <div class="step-desc">Klik "Register" untuk Level yang dikehendaki, kemudian pilih bahasa peperiksaan (Bahasa Melayu tersedia)</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Log masuk dengan akaun Google</div>
+          <div class="step-desc">Guna akaun Google peribadi atau Google Workspace for Education. Jika akaun sekolah bermasalah, hubungi pentadbir domain atau guna akaun peribadi</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Sediakan diri dengan bahan rasmi</div>
+          <div class="step-desc">Semak Exam Guide dan Task Cards, selesaikan kursus percuma di Google Learning Center sebelum duduki peperiksaan</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Duduki peperiksaan</div>
+          <div class="step-desc">Pastikan Chrome terkini, kamera web berfungsi, bilik sunyi. Tandatangan NDA dahulu, kemudian mulakan 3 jam peperiksaan</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-title">Terima sijil dan lencana digital</div>
+          <div class="step-desc">Keputusan diterima melalui e-mel dalam 3 hari bekerja. Sijil dari Accredible. Boleh kongsi di LinkedIn dan resume — label dengan betul: "Google Certified Educator Level 1" atau "Level 2"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL: COMPARE -->
+  <div id="p-compare" class="panel">
+    <div class="compare-grid" style="margin-bottom:1rem">
+      <div class="compare-card l1">
+        <div class="compare-head">🏅 Level 1 — Asas</div>
+        <div class="compare-item">Kos (selepas Jun 2026)<span>USD 10</span></div>
+        <div class="compare-item">Tempoh<span>3 jam</span></div>
+        <div class="compare-item">Markah lulus<span>80%</span></div>
+        <div class="compare-item">Format<span>MCQ + 3 lab scenarios</span></div>
+        <div class="compare-item">Fokus<span>Kemahiran asas alat Google</span></div>
+        <div class="compare-item">Prasyarat<span>Tiada</span></div>
+        <div class="compare-item">Keputusan<span>3 hari bekerja</span></div>
+        <div class="compare-item">Kesahan<span>3 tahun (36 bulan)</span></div>
+      </div>
+      <div class="compare-card l2">
+        <div class="compare-head">🏆 Level 2 — Lanjutan</div>
+        <div class="compare-item">Kos (selepas Jun 2026)<span>USD 25</span></div>
+        <div class="compare-item">Tempoh<span>3 jam</span></div>
+        <div class="compare-item">Markah lulus<span>80%</span></div>
+        <div class="compare-item">Format<span>MCQ + 3 lab scenarios</span></div>
+        <div class="compare-item">Fokus<span>Reka bentuk &amp; integrasi lanjutan</span></div>
+        <div class="compare-item">Prasyarat<span>Level 1 (disyorkan)</span></div>
+        <div class="compare-item">Keputusan<span>3 hari bekerja</span></div>
+        <div class="compare-item">Kesahan<span>3 tahun (36 bulan)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="icon icon-amber">⚖️</div> Mana satu perlu ambil dulu?</div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Mulakan dengan <strong>Level 1</strong> jika baru mengenali atau sedang belajar menggunakan Google Workspace dalam pengajaran</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div><strong>Level 2</strong> sesuai untuk guru berpengalaman yang sudah menggunakan Google Workspace secara aktif dan mahu membuktikan kepakaran</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Boleh ambil kedua-dua secara serentak, tetapi urutan Level 1 → Level 2 adalah lebih disyorkan</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div>Semasa tempoh percuma (sebelum 1 Jun 2026), ambil peluang untuk menduduki kedua-duanya tanpa kos!</div></div>
+    </div>
+  </div>
+
+  <!-- PANEL: LALUAN SETERUSNYA -->
+  <div id="p-lps" class="panel">
+    <div class="card">
+      <div class="card-title"><div class="icon icon-green">🗺</div> Laluan kerjaya selepas GCE Level 1 &amp; 2</div>
+      <div class="pathway">
+        <div class="pathway-item">
+          <div class="pathway-left">
+            <div class="pathway-circle p-blue">1</div>
+            <div class="pathway-line"></div>
+          </div>
+          <div class="pathway-content">
+            <div class="pathway-title">Google Certified Educator Level 1 <span class="badge badge-blue">Anda di sini</span></div>
+            <div class="pathway-desc">Asas — buktikan kemahiran menggunakan Google tools dalam bilik darjah</div>
+          </div>
+        </div>
+        <div class="pathway-item">
+          <div class="pathway-left">
+            <div class="pathway-circle p-blue">2</div>
+            <div class="pathway-line"></div>
+          </div>
+          <div class="pathway-content">
+            <div class="pathway-title">Google Certified Educator Level 2</div>
+            <div class="pathway-desc">Lanjutan — kepakaran integrasi teknologi dalam pedagogi</div>
+          </div>
+        </div>
+        <div class="pathway-item">
+          <div class="pathway-left">
+            <div class="pathway-circle p-green">3</div>
+            <div class="pathway-line"></div>
+          </div>
+          <div class="pathway-content">
+            <div class="pathway-title">Certified Trainer / Certified Coach</div>
+            <div class="pathway-desc">Latih guru lain (Trainer) atau sokong satu-per-satu (Coach). Perlu Level 1 &amp; Level 2 aktif.</div>
+          </div>
+        </div>
+        <div class="pathway-item">
+          <div class="pathway-left">
+            <div class="pathway-circle p-amber">4</div>
+          </div>
+          <div class="pathway-content">
+            <div class="pathway-title">Google for Education Champion / Certified Innovator</div>
+            <div class="pathway-desc">Puncak — pimpin transformasi pendidikan global. Status Champion diberikan secara automatik kepada Trainer, Coach &amp; Innovator.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon icon-blue">✨</div> Pensijilan Google lain yang berkaitan</div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div><strong>Gemini Certified Educator</strong> — Pensijilan AI untuk guru, menguasai Gemini dalam pengajaran. Percuma, sah 3 tahun. Daftar di <a href="https://educertifications.google" target="_blank">educertifications.google</a></div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div><strong>Gemini Certified Faculty</strong> — Untuk pensyarah universiti. Menguasai AI dalam penyelidikan dan pengajaran tinggi.</div></div>
+      <div class="list-item"><div class="list-dot dot-blue"></div><div><strong>IT Administrator Certifications</strong> — Untuk admin IT: Chrome OS Certification dan Google Workspace Certification.</div></div>
+    </div>
+
+    <div class="source-bar">
+      <span>Sumber rasmi:</span>
+      <a href="https://educertifications.google" target="_blank">educertifications.google</a> ·
+      <a href="https://support.google.com/googleforeducation/answer/16542372" target="_blank">FAQ Rasmi Google</a> ·
+      <a href="https://edu.google.com/intl/ALL_us/learning-center/certifications/" target="_blank">Google Learning Center</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  Nota ini disediakan berdasarkan maklumat rasmi dari Google for Education · <a href="https://educertifications.google" target="_blank">educertifications.google</a> · Dikemaskini Mei 2026
+</footer>
+
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('p-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>
